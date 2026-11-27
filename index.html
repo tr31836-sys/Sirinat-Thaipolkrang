@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCAS Portfolio | นางสาวสิริณัฏฐ์ ไทยพลกรัง - วิทยาลัยพัฒนศาสตร์ ป๋วย อึ๊งภากรณ์</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ธีมสีเขียวรวงข้าว & ทองรวงข้าว (วิทยาลัยพัฒนศาสตร์ ป๋วย อึ๊งภากรณ์ ม.ธรรมศาสตร์) */
+        :root {
+            --rice-dark: #052e16;          /* เขียวเข้มลึกสุดหรู */
+            --rice-primary: #15803d;       /* เขียวรวงข้าวหลัก */
+            --rice-bright: #22c55e;        /* เขียวสว่างมีชีวิตชีวา */
+            --rice-soft: #f0fdf4;          /* เขียวพาสเทลพื้นหลัง */
+            --rice-mint: #dcfce7;          /* เขียวมิ้นต์อ่อน */
+            --gold-primary: #eab308;       /* ทองรวงข้าว */
+            --gold-glow: #fde047;          /* ทองสว่าง */
+            --tu-red: #b91c1c;             /* แดงธรรมศาสตร์ */
+            --white: #ffffff;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* แถบวัดความคืบหน้าการอ่านด้านบนสุด */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rice-primary), var(--gold-primary), var(--tu-red));
+            width: 0%;
+            z-index: 2000;
+            transition: width 0.1s ease-out;
+        }
+
+        /* แถบเมนูนำทาง Glassmorphism */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 25px rgba(5, 46, 22, 0.06);
+        }
+
+        .nav-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--rice-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .logo:hover img {
+            transform: rotate(360deg);
+        }
+
+        .logo span {
+            color: var(--rice-primary);
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:not(.btn-github-nav)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2.5px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, var(--rice-primary), var(--gold-primary));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:not(.btn-github-nav):hover {
+            color: var(--rice-primary);
+        }
+
+        .nav-links a:not(.btn-github-nav):hover::after {
+            width: 100%;
+        }
+
+        .btn-github-nav {
+            background: linear-gradient(135deg, var(--rice-primary), var(--rice-dark));
+            color: var(--white) !important;
+            padding: 0.5rem 1.35rem;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            box-shadow: 0 4px 15px rgba(21, 128, 61, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-github-nav:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 20px rgba(21, 128, 61, 0.45);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            color: var(--rice-dark);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* 1. ส่วนหน้าแรก (Hero Section พร้อม Interactive Network Canvas) */
+        #home {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: 5rem;
+            background: radial-gradient(circle at 80% 20%, #f0fdf4 0%, #ffffff 60%);
+        }
+
+        /* Canvas พื้นหลังเส้นสายสังคมและพฤติกรรมมนุษย์ขยับได้ */
+        #socialNetworkCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-wrapper {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3.5rem;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero-content {
+            flex: 1.15;
+        }
+
+        .tu-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            background: rgba(240, 253, 244, 0.9);
+            border: 1px solid #86efac;
+            color: var(--rice-dark);
+            padding: 0.45rem 1.15rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.08);
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .tu-badge img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        .hero-content h1 {
+            font-size: 2.65rem;
+            line-height: 1.25;
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--rice-dark), var(--rice-primary), #16a34a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            font-weight: 700;
+        }
+
+        /* กล่องพิมพ์ข้อความอัตโนมัติ (Typing Effect) */
+        .typing-container {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--rice-primary);
+            margin-bottom: 1.25rem;
+            min-height: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2.5px;
+            height: 1.2rem;
+            background-color: var(--gold-primary);
+            animation: blink 0.8s infinite;
+        }
+
+        .faculty-box {
+            background: linear-gradient(120deg, rgba(240, 253, 244, 0.95), rgba(254, 252, 232, 0.95));
+            border-left: 5px solid var(--gold-primary);
+            padding: 1rem 1.35rem;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 1.4rem;
+            box-shadow: 0 8px 20px rgba(20, 83, 45, 0.05);
+            backdrop-filter: blur(6px);
+        }
+
+        .faculty-box p {
+            color: var(--rice-dark);
+            font-weight: 700;
+            font-size: 1.12rem;
+            margin: 0;
+        }
+
+        .faculty-box span {
+            color: var(--text-sub);
+            font-size: 0.92rem;
+            font-weight: 500;
+            display: block;
+            margin-top: 0.2rem;
+        }
+
+        .hero-desc {
+            color: var(--text-sub);
+            margin-bottom: 2rem;
+            max-width: 580px;
+            font-size: 0.98rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--rice-primary), var(--rice-dark));
+            color: var(--white);
+            padding: 0.85rem 1.9rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 8px 20px rgba(21, 128, 61, 0.28);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(21, 128, 61, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--rice-primary);
+            color: var(--rice-dark);
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 0.8rem 1.85rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--rice-soft);
+            transform: translateY(-3px);
+        }
+
+        /* การ์ดโปรไฟล์ 3D Tilt (เอียงตามเมาส์ได้) */
+        .hero-image {
+            flex: 0.85;
+            display: flex;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        .profile-card-3d {
+            width: 350px;
+            background: linear-gradient(155deg, var(--rice-dark) 0%, var(--rice-primary) 70%, #16a34a 100%);
+            border-radius: 28px;
+            padding: 2.3rem 1.7rem;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(5, 46, 22, 0.25);
+            border-bottom: 6px solid var(--gold-primary);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.15s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        /* แสงเงาวิบวับบนการ์ด 3D */
+        .profile-card-3d::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .university-emblem-box {
+            width: 128px;
+            height: 128px;
+            background-color: var(--white);
+            border-radius: 50%;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+            border: 4px solid var(--gold-glow);
+            margin-bottom: 1.3rem;
+            transform: translateZ(30px);
+        }
+
+        .university-emblem-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .profile-card-3d h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+            transform: translateZ(20px);
+        }
+
+        .profile-card-3d .school-name {
+            font-size: 0.88rem;
+            color: var(--rice-mint);
+            margin-bottom: 1.5rem;
+            transform: translateZ(15px);
+        }
+
+        .profile-stats {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 18px;
+            padding: 1rem 0.5rem;
+            display: flex;
+            justify-content: space-around;
+            transform: translateZ(25px);
+        }
+
+        .stat-item h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gold-glow);
+        }
+
+        .stat-item p {
+            font-size: 0.75rem;
+            opacity: 0.95;
+        }
+
+        /* โครงสร้าง Section ทั่วไป */
+        .section-container {
+            padding: 5.5rem 1.5rem;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title .sub-pill {
+            display: inline-block;
+            background: var(--rice-mint);
+            color: var(--rice-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.9rem;
+            border-radius: 50px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.15rem;
+            color: var(--rice-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title p {
+            color: var(--text-sub);
+            font-size: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 85px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rice-primary), var(--gold-primary));
+            margin: 0.85rem auto 0;
+            border-radius: 4px;
+        }
+
+        /* 2. ส่วนแนะนำตัว & จุดแข็งสายวิทย์-คณิตสู่สังคมศาสตร์ */
+        #about {
+            background: linear-gradient(180deg, var(--rice-soft) 0%, #f7fee7 100%);
+            border-radius: 32px;
+            border: 1px solid #bbf7d0;
+            box-shadow: 0 10px 30px rgba(21, 128, 61, 0.04);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.2rem;
+            align-items: stretch;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 2.2rem;
+            border-radius: 22px;
+            box-shadow: 0 8px 25px rgba(5, 46, 22, 0.04);
+            border: 1px solid rgba(187, 247, 208, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .about-card h3 {
+            color: var(--rice-dark);
+            margin-bottom: 1.2rem;
+            font-size: 1.25rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 0.55rem;
+            font-size: 0.95rem;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .info-list li strong {
+            width: 145px;
+            color: var(--rice-primary);
+            flex-shrink: 0;
+        }
+
+        .sop-quote {
+            background: linear-gradient(to right, var(--rice-soft), #ffffff);
+            border-left: 4px solid var(--rice-primary);
+            padding: 1.15rem;
+            border-radius: 0 12px 12px 0;
+            font-size: 0.93rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        /* หลอดพลังทักษะแบบมี Animation ตอนเลื่อนมาเจอ */
+        .skill-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .skill-bar-item .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--rice-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: var(--rice-mint);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--rice-primary), var(--gold-primary));
+            border-radius: 50px;
+            transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* 3. ส่วนผลงาน (กรองหมวดหมู่ได้ Interactive Filter) */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            background: var(--rice-soft);
+            color: var(--rice-dark);
+            border: 1px solid #bbf7d0;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--rice-primary);
+            color: var(--white);
+            border-color: var(--rice-primary);
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: 22px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card.hide {
+            display: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px rgba(5, 46, 22, 0.12);
+            border-color: var(--rice-bright);
+        }
+
+        .project-header {
+            height: 145px;
+            background: linear-gradient(135deg, var(--rice-dark), var(--rice-primary));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header span.code-label {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            z-index: 1;
+        }
+
+        .project-header span.sub-label {
+            font-size: 0.78rem;
+            color: var(--rice-mint);
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        .project-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-primary), var(--rice-bright));
+        }
+
+        .project-body {
+            padding: 1.75rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-tag {
+            font-size: 0.78rem;
+            color: var(--rice-primary);
+            background-color: var(--rice-soft);
+            display: inline-block;
+            align-self: flex-start;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+        }
+
+        .project-body h3 {
+            font-size: 1.18rem;
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .project-body p {
+            color: var(--text-sub);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--rice-soft);
+            color: var(--rice-dark);
+            border: 1px solid #bbf7d0;
+            text-decoration: none;
+            padding: 0.7rem 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all 0.3s;
+        }
+
+        .project-link:hover {
+            background-color: var(--rice-primary);
+            color: var(--white);
+            border-color: var(--rice-primary);
+        }
+
+        /* 4. ส่วนกิจกรรม (Timeline แบบขยับมีชีวิตชีวา) */
+        .timeline {
+            max-width: 840px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--rice-primary), var(--gold-primary));
+        }
+
+        .activity-item {
+            position: relative;
+            padding-left: 58px;
+            margin-bottom: 2rem;
+        }
+
+        .activity-dot {
+            position: absolute;
+            left: 11px;
+            top: 8px;
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background-color: var(--gold-primary);
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 3px var(--rice-primary);
+            animation: pulseDot 2s infinite;
+        }
+
+        .activity-content {
+            background-color: var(--white);
+            border: 1px solid #e2e8f0;
+            padding: 1.65rem;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .activity-content:hover {
+            transform: translateX(8px);
+            border-color: var(--rice-bright);
+            box-shadow: 0 10px 25px rgba(21, 128, 61, 0.08);
+        }
+
+        .activity-date {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: var(--rice-dark);
+            background-color: var(--rice-mint);
+            padding: 0.25rem 0.9rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .activity-content h3 {
+            font-size: 1.12rem;
+            color: var(--text-main);
+            margin-bottom: 0.45rem;
+        }
+
+        .activity-content p {
+            font-size: 0.92rem;
+            color: var(--text-sub);
+        }
+
+        /* ส่วนท้ายเว็บไซต์ (Footer) */
+        footer {
+            background: linear-gradient(135deg, var(--rice-dark), #0a3d1f);
+            color: var(--white);
+            padding: 3.5rem 1.5rem 2rem;
+            margin-top: 4rem;
+            border-top: 5px solid var(--gold-primary);
+        }
+
+        .footer-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand img {
+            width: 58px;
+            height: 58px;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 4px;
+            object-fit: contain;
+            border: 2px solid var(--gold-primary);
+        }
+
+        .footer-col h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+            color: var(--gold-glow);
+        }
+
+        .footer-col p {
+            color: var(--rice-mint);
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.85rem;
+            margin-top: 1.1rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.14);
+            padding: 0.55rem 1.1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold-primary);
+            color: var(--rice-dark);
+            font-weight: 600;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #bbf7d0;
+        }
+
+        /* Keyframe Animations */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes pulseDot {
+            0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.6); }
+            70% { box-shadow: 0 0 0 10px rgba(21, 128, 61, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive มือถือ */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                padding: 1.5rem;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero-wrapper {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 3rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .typing-container {
+                justify-content: center;
+            }
+
+            .faculty-box {
+                border-left: none;
+                border-top: 4px solid var(--gold-primary);
+                border-radius: 14px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-list li {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบวัดความคืบหน้าการเลื่อนหน้าจอ -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- แถบเมนูนำทาง -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Emblem_of_Thammasat_University.svg/500px-Emblem_of_Thammasat_University.svg.png" alt="ตรามหาวิทยาลัยธรรมศาสตร์">
+                <div>Sirinat<span>.PSDS Portfolio</span></div>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#about">แนะนำตัว</a></li>
+                <li><a href="#portfolio">ผลงาน</a></li>
+                <li><a href="#activities">กิจกรรม</a></li>
+                <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-github-nav">GitHub ↗</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 1. ส่วนหน้าแรก พร้อม Interactive Network Canvas -->
+    <section id="home">
+        <canvas id="socialNetworkCanvas"></canvas>
+        <div class="hero-wrapper">
+            <div class="hero-content">
+                <div class="tu-badge">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Emblem_of_Thammasat_University.svg/500px-Emblem_of_Thammasat_University.svg.png" alt="โลโก้ธรรมศาสตร์">
+                    <span>TCAS PORTFOLIO • มหาวิทยาลัยธรรมศาสตร์</span>
+                </div>
+                <h1>สวัสดีค่ะ ดิฉัน<span>นางสาวสิริณัฏฐ์ ไทยพลกรัง</span></h1>
+                
+                <!-- ข้อความพิมพ์อัตโนมัติเชื่อมโยงกับคณะ -->
+                <div class="typing-container">
+                    <span id="typingText"></span><span class="cursor"></span>
+                </div>
+
+                <div class="faculty-box">
+                    <p>วิทยาลัยพัฒนศาสตร์ ป๋วย อึ๊งภากรณ์ (PSDS)</p>
+                    <span>สาขาวิชาสังคมศาสตร์และพฤติกรรมศาสตร์ | มหาวิทยาลัยธรรมศาสตร์</span>
+                </div>
+
+                <p class="hero-desc">
+                    นักเรียนระดับชั้นมัธยมศึกษาตอนปลาย แผนการเรียนวิทยาศาสตร์-คณิตศาสตร์ โรงเรียนธัญรัตน์ 
+                    ผู้เชื่อมั่นในการผสานข้อมูลเชิงประจักษ์ทางวิทยาศาสตร์เข้ากับความเข้าใจในพฤติกรรมมนุษย์และสังคม 
+                    เพื่อออกแบบแนวทางการพัฒนาที่ยั่งยืน
+                </p>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn-primary">สำรวจผลงานและงานวิจัย</a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-outline">เปิดดู GitHub ↗</a>
+                </div>
+            </div>
+
+            <!-- การ์ดโปรไฟล์ 3D เอียงตามเมาส์ -->
+            <div class="hero-image">
+                <div class="profile-card-3d" id="tiltCard">
+                    <div class="university-emblem-box">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Emblem_of_Thammasat_University.svg/500px-Emblem_of_Thammasat_University.svg.png" alt="ตราสัญลักษณ์มหาวิทยาลัยธรรมศาสตร์">
+                    </div>
+                    <h3>นางสาวสิริณัฏฐ์ ไทยพลกรัง</h3>
+                    <p class="school-name">โรงเรียนธัญรัตน์ • แผนการเรียนวิทย์-คณิต</p>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <h4>วิทย์-คณิต</h4>
+                            <p>ฐานคิดวิเคราะห์</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>PSDS</h4>
+                            <p>เขียวรวงข้าว</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>TU</h4>
+                            <p>ธรรมศาสตร์</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ส่วนแนะนำตัว -->
+    <section id="about" class="section-container reveal">
+        <div class="section-title">
+            <span class="sub-pill">ABOUT ME & VISION</span>
+            <h2>แนะนำตัวและศักยภาพข้ามศาสตร์</h2>
+            <p>เมื่อทักษะการวิเคราะห์สายวิทย์-คณิต มาบรรจบกับศาสตร์แห่งการเข้าใจมนุษย์และสังคม</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <div>
+                    <h3>ข้อมูลผู้สมัครและประวัติการศึกษา</h3>
+                    <ul class="info-list">
+                        <li><strong>ชื่อ-นามสกุล:</strong> <span>นางสาวสิริณัฏฐ์ ไทยพลกรัง</span></li>
+                        <li><strong>สถานศึกษา:</strong> <span>โรงเรียนธัญรัตน์ จังหวัดปทุมธานี</span></li>
+                        <li><strong>แผนการเรียน:</strong> <span>วิทยาศาสตร์ - คณิตศาสตร์</span></li>
+                        <li><strong>คณะที่ยื่นสมัคร:</strong> <span>วิทยาลัยพัฒนศาสตร์ ป๋วย อึ๊งภากรณ์</span></li>
+                        <li><strong>สาขาวิชา:</strong> <span>สังคมศาสตร์และพฤติกรรมศาสตร์</span></li>
+                        <li><strong>สถาบัน:</strong> <span>มหาวิทยาลัยธรรมศาสตร์</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <div>
+                    <h3>จุดยืนและเป้าหมาย (Statement of Purpose)</h3>
+                    <div class="sop-quote">
+                        "การเข้าใจสังคมยุคใหม่ต้องใช้ทั้ง 'ข้อมูลที่แม่นยำ' และ 'หัวใจที่เข้าใจมนุษย์' พื้นฐานวิทย์-คณิตทำให้ดิฉันวิเคราะห์ปรากฏการณ์อย่างเป็นระบบ และวิทยาลัยพัฒนศาสตร์ ป๋วย อึ๊งภากรณ์ คือพื้นที่ที่ดิฉันจะได้นำทักษะเหล่านี้มาต่อยอดเพื่อพัฒนาสังคมอย่างยั่งยืน"
+                    </div>
+                    <div class="skill-bars">
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span>การวิเคราะห์ข้อมูลและสถิติทางสังคม (Social Data)</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" data-width="92%"></div></div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span>ความสนใจด้านจิตวิทยาและพฤติกรรมมนุษย์</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" data-width="95%"></div></div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span>การพัฒนาสื่อดิจิทัลและเทคโนโลยีเพื่อสังคม</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" data-width="88%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ส่วนผลงาน (มีปุ่มกดเลือกหมวดหมู่ได้) -->
+    <section id="portfolio" class="section-container reveal">
+        <div class="section-title">
+            <span class="sub-pill">PORTFOLIO & PROJECTS</span>
+            <h2>ผลงานวิชาการและโครงงาน</h2>
+            <p>คลิกเลือกหมวดหมู่เพื่อดูผลงานด้านพฤติกรรมศาสตร์ การพัฒนาชุมชน และเทคโนโลยี</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">ทั้งหมด (3)</button>
+            <button class="filter-btn" data-filter="behavior">พฤติกรรมศาสตร์</button>
+            <button class="filter-btn" data-filter="social">พัฒนาสังคมและชุมชน</button>
+            <button class="filter-btn" data-filter="tech">เทคโนโลยีเพื่อสังคม</button>
+        </div>
+
+        <div class="projects-grid">
+            <article class="project-card" data-category="behavior">
+                <div class="project-header">
+                    <span class="code-label">BEHAVIORAL DATA</span>
+                    <span class="sub-label">การวิจัยเชิงปริมาณและพฤติกรรม</span>
+                </div>
+                <div class="project-body">
+                    <span class="project-tag">พฤติกรรมศาสตร์</span>
+                    <h3>การศึกษาพฤติกรรมการใช้สื่อดิจิทัลและสุขภาวะทางจิตของเยาวชน</h3>
+                    <p>ประยุกต์ใช้สถิติจากสายวิทย์-คณิต สำรวจและวิเคราะห์ปัจจัยทางสังคมที่ส่งผลต่อความเครียดและการปรับตัวของนักเรียนระดับมัธยมศึกษา</p>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-link">ดูรายละเอียดงานวิจัย ↗</a>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="social">
+                <div class="project-header">
+                    <span class="code-label">SUSTAINABILITY</span>
+                    <span class="sub-label">นวัตกรรมเพื่อการพัฒนาที่ยั่งยืน</span>
+                </div>
+                <div class="project-body">
+                    <span class="project-tag">พัฒนาสังคมและชุมชน</span>
+                    <h3>โครงการออกแบบพื้นที่การเรียนรู้และจัดการสิ่งแวดล้อมชุมชน</h3>
+                    <p>ลงพื้นที่เก็บข้อมูลเชิงลึกของคนในชุมชนท้องถิ่น เพื่อออกแบบแนวทางการลดขยะและสร้างการมีส่วนร่วมของเยาวชนในพื้นที่อำเภอธัญบุรี</p>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-link">ดูเอกสารสรุปโครงการ ↗</a>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="tech">
+                <div class="project-header">
+                    <span class="code-label">&lt;CIVIC TECH /&gt;</span>
+                    <span class="sub-label">เทคโนโลยีดิจิทัลเพื่อสังคม</span>
+                </div>
+                <div class="project-body">
+                    <span class="project-tag">เทคโนโลยีเพื่อสังคม</span>
+                    <h3>เว็บแอปพลิเคชันคัดกรองความเครียดและส่งเสริมสุขภาพจิตวัยเรียน</h3>
+                    <p>พัฒนาเว็บไซต์ด้วย HTML, CSS และ JavaScript เพื่อให้เพื่อนนักเรียนเข้าถึงแบบประเมินสุขภาพจิตเบื้องต้นและคำแนะนำในการดูแลตนเอง</p>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-link">เปิดดูซอร์สโค้ดบน GitHub ↗</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 4. ส่วนกิจกรรม -->
+    <section id="activities" class="section-container reveal">
+        <div class="section-title">
+            <span class="sub-pill">ACTIVITIES & LEADERSHIP</span>
+            <h2>กิจกรรมจิตอาสาและประสบการณ์</h2>
+            <p>เส้นทางการเรียนรู้และการมีส่วนร่วมเพื่อสังคมในรั้วโรงเรียนธัญรัตน์</p>
+        </div>
+        <div class="timeline">
+            <div class="activity-item">
+                <div class="activity-dot"></div>
+                <div class="activity-content">
+                    <span class="activity-date">ปีการศึกษา 2569</span>
+                    <h3>เข้าร่วมค่ายแนะแนวและเปิดบ้านวิชาการ วิทยาลัยพัฒนศาสตร์ ป๋วย อึ๊งภากรณ์</h3>
+                    <p>เรียนรู้กระบวนการคิดเชิงระบบเพื่อการพัฒนาที่ยั่งยืน การวิเคราะห์พฤติกรรมมนุษย์ในสังคม และแลกเปลี่ยนวิสัยทัศน์ร่วมกับรุ่นพี่ PSDS</p>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-dot"></div>
+                <div class="activity-content">
+                    <span class="activity-date">ปีการศึกษา 2568 - 2569</span>
+                    <h3>แกนนำกิจกรรมจิตอาสาและอนุรักษ์สิ่งแวดล้อม โรงเรียนธัญรัตน์</h3>
+                    <p>ออกแบบแคมเปญรณรงค์คัดแยกขยะและกิจกรรมบำเพ็ญประโยชน์เพื่อชุมชน ฝึกทักษะการสื่อสารและการทำงานร่วมกับผู้คนหลากหลายกลุ่ม</p>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-dot"></div>
+                <div class="activity-content">
+                    <span class="activity-date">ปีการศึกษา 2568</span>
+                    <h3>ตัวแทนนำเสนอโครงงานบูรณาการวิทยาศาสตร์และสังคมศึกษา</h3>
+                    <p>นำเสนอแนวทางการใช้ข้อมูลเชิงประจักษ์เพื่อปรับเปลี่ยนพฤติกรรมการบริโภคและการลดใช้พลาสติกภายในสถานศึกษา</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="footer-brand">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Emblem_of_Thammasat_University.svg/500px-Emblem_of_Thammasat_University.svg.png" alt="ตรามหาวิทยาลัยธรรมศาสตร์">
+                    <div>
+                        <h3>นางสาวสิริณัฏฐ์ ไทยพลกรัง</h3>
+                        <p>โรงเรียนธัญรัตน์ • แผนการเรียนวิทยาศาสตร์-คณิตศาสตร์</p>
+                    </div>
+                </div>
+                <p>มุ่งมั่นศึกษาต่อ วิทยาลัยพัฒนศาสตร์ ป๋วย อึ๊งภากรณ์ สาขาสังคมศาสตร์และพฤติกรรมศาสตร์ มหาวิทยาลัยธรรมศาสตร์</p>
+            </div>
+            <div class="footer-col">
+                <h3>ช่องทางการติดต่อสำหรับคณะกรรมการ (สาธารณะ)</h3>
+                <p>อีเมล: sirinat.portfolio@example.com</p>
+                <p>สถานศึกษา: โรงเรียนธัญรัตน์ อ.ธัญบุรี จ.ปทุมธานี</p>
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub ผลงาน</a>
+                    <a href="#home">กลับขึ้นด้านบน ↑</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 E-Portfolio นางสาวสิริณัฏฐ์ ไทยพลกรัง | วิทยาลัยพัฒนศาสตร์ ป๋วย อึ๊งภากรณ์ มหาวิทยาลัยธรรมศาสตร์</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript จัดเต็มลูกเล่น Interactive ทั้งหมด -->
+    <script>
+        // 1. เมนูมือถือ
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
+        // 2. แถบวัดความคืบหน้าการเลื่อนหน้าจอด้านบน (Scroll Progress Bar)
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // 3. เอฟเฟกต์พิมพ์ข้อความอัตโนมัติ (Typing Effect) สื่อถึงแนวคิดของคณะ
+        const phrases = [
+            "ผสานตรรกะวิทย์-คณิต สู่ความเข้าใจพฤติกรรมมนุษย์...",
+            "ขับเคลื่อนสังคมด้วยข้อมูลเชิงประจักษ์และหัวใจ...",
+            "ก้าวสู่รั้วเขียวรวงข้าว วิทยาลัยพัฒนศาสตร์ ป๋วย อึ๊งภากรณ์"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typingText');
+
+        function typeEffect() {
+            const currentPhrase = phrases[phraseIndex];
+            if (isDeleting) {
+                typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 35 : 65;
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                speed = 2200;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                speed = 400;
+            }
+            setTimeout(typeEffect, speed);
+        }
+        typeEffect();
+
+        // 4. การ์ด 3D เอียงตามการขยับเมาส์ (3D Tilt Effect)
+        const tiltCard = document.getElementById('tiltCard');
+        const heroImageSection = document.querySelector('.hero-image');
+
+        heroImageSection.addEventListener('mousemove', (e) => {
+            const rect = tiltCard.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -12;
+            const rotateY = ((x - centerX) / centerX) * 12;
+            tiltCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        heroImageSection.addEventListener('mouseleave', () => {
+            tiltCard.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        });
+
+        // 5. ระบบกรองหมวดหมู่ผลงาน (Interactive Portfolio Filter)
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filterValue = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.classList.remove('hide');
+                        card.style.animation = 'floatSlow 0.5s ease';
+                    } else {
+                        card.classList.add('hide');
+                    }
+                });
+            });
+        });
+
+        // 6. Scroll Reveal & สั่งให้หลอดพลังทักษะวิ่งเมื่อเลื่อนมาถึง
+        const revealElements = document.querySelectorAll('.reveal');
+        const progressFills = document.querySelectorAll('.progress-fill');
+        let skillsAnimated = false;
+
+        const handleScrollAnimations = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                if (el.getBoundingClientRect().top < windowHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+
+            const aboutSection = document.getElementById('about');
+            if (!skillsAnimated && aboutSection.getBoundingClientRect().top < windowHeight - 100) {
+                progressFills.forEach(fill => {
+                    fill.style.width = fill.getAttribute('data-width');
+                });
+                skillsAnimated = true;
+            }
+        };
+        window.addEventListener('scroll', handleScrollAnimations);
+        handleScrollAnimations();
+
+        // 7. Interactive Canvas พื้นหลังเครือข่ายความสัมพันธ์ของมนุษย์และสังคม (Social & Behavioral Network)
+        const canvas = document.getElementById('socialNetworkCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 140 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = document.getElementById('home').offsetHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Node {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.9;
+                this.vy = (Math.random() - 0.5) * 0.9;
+                this.size = Math.random() * 3 + 2;
+                // สลับสีจุดระหว่างเขียวรวงข้าวกับทองรวงข้าว
+                this.color = Math.random() > 0.3 ? 'rgba(21, 128, 61, 0.5)' : 'rgba(234, 179, 8, 0.7)';
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initNodes() {
+            particles = [];
+            const count = Math.min(Math.floor(canvas.width / 18), 65);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Node());
+            }
+        }
+        initNodes();
+
+        function animateNetwork() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                // ลากเส้นเชื่อมโยงระหว่างจุด (สื่อถึงความสัมพันธ์ในสังคม)
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(21, 128, 61, ${0.18 - dist / 750})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+
+                // เชื่อมเส้นเข้าหาเมาส์เวลาขยับผ่าน
+                if (mouse.x && mouse.y) {
+                    const dxMouse = particles[i].x - mouse.x;
+                    const dyMouse = particles[i].y - mouse.y;
+                    const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+                    if (distMouse < mouse.radius) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(234, 179, 8, ${0.45 - distMouse / 320})`;
+                        ctx.lineWidth = 1.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateNetwork);
+        }
+        animateNetwork();
+    </script>
+</body>
+</html>
